@@ -33,6 +33,19 @@ Para generar la compilación
 npm run build
 ~~~
 
+Para empaquetar la aplicación
+
+~~~powershell
+npm run package
+~~~
+
+También puedes generar el instalador específico para Windows o solo el directorio desempaquetado (la salida se guarda en `dist/`):
+
+~~~powershell
+npm run package:win
+npm run package:dir
+~~~
+
 ## Estado del repositorio
 
 Este repositorio contiene únicamente la documentación inicial. El código fuente todavía no se ha publicado.

@@ -50,7 +50,7 @@ export class ConsoleMediaService {
     try {
       const res = await axios.get(url, {
         responseType: 'arraybuffer',
-        headers: { 'User-Agent': 'NexusGamesLauncherBot/1.0 (javier@gmail.com)' },
+        headers: { 'User-Agent': 'NexusGamesLauncherBot/1.0 (https://github.com/JavierGasconDev/NexusGames)' },
         timeout: 10000
       });
       fs.writeFileSync(dest, Buffer.from(res.data));
