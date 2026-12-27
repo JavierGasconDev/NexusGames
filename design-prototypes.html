@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusGames — Prototipos Visuales Premium & Animaciones</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          animation: {
+            'glow-pulse': 'glowPulse 3s ease-in-out infinite',
+            'shimmer': 'shimmer 2.5s infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'wave-bar': 'waveBar 1s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            glowPulse: {
+              '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+              '50%': { opacity: '0.8', transform: 'scale(1.05)' },
+            },
+            shimmer: {
+              '0%': { transform: 'translateX(-100%)' },
+              '100%': { transform: 'translateX(200%)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            waveBar: {
+              '0%': { height: '15%' },
+              '100%': { height: '100%' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+    /* Estilos dinámicos para los 3 temas */
+    /* TEMA 1: OLED Cyber-Luxe */
+    .theme-cyber {
+      --bg-base: #06070d;
+      --bg-surface: rgba(14, 16, 28, 0.65);
+      --bg-surface-hover: rgba(24, 27, 48, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-active: rgba(99, 102, 241, 0.5);
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.35);
+      --accent-secondary: #ec4899;
+      --card-radius: 1rem;
+      --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+      --badge-bg: rgba(99, 102, 241, 0.15);
+      --badge-border: rgba(99, 102, 241, 0.3);
+      --badge-text: #a5b4fc;
+    }
+
+    /* TEMA 2: PlayStation 5 Titanium */
+    .theme-titanium {
+      --bg-base: #0c0f17;
+      --bg-surface: rgba(20, 26, 38, 0.55);
+      --bg-surface-hover: rgba(30, 39, 56, 0.8);
+      --border-subtle: rgba(255, 255, 255, 0.05);
+      --border-active: rgba(56, 189, 248, 0.4);
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.2);
+      --accent-secondary: #f59e0b;
+      --card-radius: 0.75rem;
+      --card-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.9);
+      --badge-bg: rgba(255, 255, 255, 0.06);
+      --badge-border: rgba(255, 255, 255, 0.12);
+      --badge-text: #e2e8f0;
+    }
+
+    /* TEMA 3: Retro Synth-Luxe */
+    .theme-synth {
+      --bg-base: #0b0714;
+      --bg-surface: rgba(24, 14, 38, 0.6);
+      --bg-surface-hover: rgba(42, 22, 68, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-active: rgba(244, 63, 94, 0.6);
+      --accent: #f43f5e;
+      --accent-glow: rgba(244, 63, 94, 0.4);
+      --accent-secondary: #06b6d4;
+      --card-radius: 0.5rem;
+      --card-shadow: 0 10px 35px -5px rgba(244, 63, 94, 0.15);
+      --badge-bg: rgba(244, 63, 94, 0.12);
+      --badge-border: rgba(244, 63, 94, 0.35);
+      --badge-text: #fda4af;
+    }
+
+    /* Holographic Foil Effect on Boxart / Cards for Theme Synth */
+    .theme-synth .holo-foil::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 0, 128, 0.15) 30%,
+        rgba(0, 255, 255, 0.2) 50%,
+        rgba(255, 215, 0, 0.2) 70%,
+        transparent 100%
+      );
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      mix-blend-mode: color-dodge;
+      pointer-events: none;
+    }
+    .theme-synth .holo-foil:hover::after {
+      opacity: 1;
+    }
+
+    /* CRT Scanlines opcional */
+    .crt-overlay::before {
+      content: " ";
+      display: block;
+      position: absolute;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+      z-index: 50;
+      background-size: 100% 3px, 6px 100%;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* Specular Reflection Effect on 3D Card */
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle 120px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.18), transparent 80%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .game-card:hover .card-glare {
+      opacity: 1;
+    }
+
+    /* 3D Perspective Container */
+    .perspective-container {
+      perspective: 1200px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+  </style>
+</head>
+<body class="bg-[#06070d] text-neutral-100 min-h-screen flex flex-col font-sans select-none overflow-x-hidden theme-cyber transition-colors duration-700">
+
+  <!-- TOP BAR: SELECTOR DE PROTOTIPOS Y CONTROL DE ESTILOS -->
+  <header class="sticky top-0 z-50 backdrop-blur-2xl bg-black/60 border-b border-white/10 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 shadow-2xl">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold tracking-wider text-base bg-gradient-to-r from-white via-neutral-200 to-neutral-400 bg-clip-text text-transparent">NEXUS</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 tracking-wide uppercase">Design Lab</span>
+        </div>
+        <p class="text-[11px] text-neutral-400">Laboratorio de Rediseño Visual & Animaciones Premium</p>
+      </div>
+    </div>
+
+    <!-- SELECTOR DE 3 PROTOTIPOS -->
+    <div class="flex items-center bg-white/[0.04] p-1 rounded-2xl border border-white/10 shadow-inner">
+      <button onclick="switchTheme('cyber')" id="btn-theme-cyber" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-300 bg-indigo-600 text-white shadow-md shadow-indigo-600/30">
+        <span class="w-2 h-2 rounded-full bg-pink-400 animate-pulse"></span>
+        1. OLED Cyber-Luxe
+      </button>
+      <button onclick="switchTheme('titanium')" id="btn-theme-titanium" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-300 text-neutral-400 hover:text-white">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        2. PS5 Titanium Minimalist
+      </button>
+      <button onclick="switchTheme('synth')" id="btn-theme-synth" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-300 text-neutral-400 hover:text-white">
+        <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+        3. Retro Synth-Luxe
+      </button>
+    </div>
+
+    <!-- CONTROLES ADICIONALES: MODO DE VISTA Y EFECTOS -->
+    <div class="flex items-center gap-2.5">
+      <!-- Selector de Vista -->
+      <div class="flex items-center bg-white/[0.04] p-1 rounded-xl border border-white/10 text-xs">
+        <button onclick="switchView('grid')" id="btn-view-grid" class="px-2.5 py-1 rounded-lg font-medium transition bg-white/10 text-white">Grid</button>
+        <button onclick="switchView('boxart')" id="btn-view-boxart" class="px-2.5 py-1 rounded-lg font-medium transition text-neutral-400 hover:text-white">3D Boxart</button>
+        <button onclick="switchView('hero')" id="btn-view-hero" class="px-2.5 py-1 rounded-lg font-medium transition text-neutral-400 hover:text-white">Hero Ficha</button>
+      </div>
+
+      <!-- Toggle 3D Tilt -->
+      <button onclick="toggleTilt()" id="btn-tilt" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-indigo-500/40 bg-indigo-500/10 text-indigo-300 hover:bg-indigo-500/20 transition">
+        <span>🎮</span> 3D Tilt: <span id="tilt-status">ON</span>
+      </button>
+
+      <!-- Toggle Sonido Simulado -->
+      <button onclick="toggleAudio()" id="btn-audio" class="p-2 rounded-xl text-xs border border-white/10 bg-white/5 text-neutral-300 hover:text-white hover:bg-white/10 transition" title="Efectos de Sonido Procedurales">
+        <svg id="icon-sound" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>
+      </button>
+
+      <!-- Botón Inspeccionar Tokens -->
+      <button onclick="openTokenModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-white/15 bg-white/5 hover:bg-white/10 text-neutral-200 transition">
+        <svg class="w-3.5 h-3.5 text-neutral-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+        </svg>
+        Tokens CSS
+      </button>
+    </div>
+  </header>
+
+  <!-- BANNER EXPLICATIVO DEL PROTOTIPO ACTIVO -->
+  <div id="theme-banner" class="px-8 py-2.5 bg-gradient-to-r from-indigo-950/40 via-purple-950/30 to-transparent border-b border-white/5 flex items-center justify-between text-xs">
+    <div class="flex items-center gap-3">
+      <span id="badge-theme-title" class="px-2 py-0.5 rounded font-mono font-bold uppercase tracking-wider text-[10px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">OLED Cyber-Luxe</span>
+      <span id="badge-theme-desc" class="text-neutral-300">Profundidad total #06070d, aura reactiva ambiental que se expande del arte del juego, micro-glare especular en carátulas y reflejos prismáticos.</span>
+    </div>
+    <div class="flex items-center gap-4 text-neutral-400">
+      <span class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-ping"></span>
+        60 FPS Hardware Accelerated
+      </span>
+      <span>•</span>
+      <span id="badge-theme-vibe" class="text-indigo-400 font-medium">Estilo: Steam Deck OLED + Rog Ally + Cyberpunk UI</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL: SIMULACIÓN DE NEXUS LAUNCHER -->
+  <div class="flex-1 flex overflow-hidden relative">
+    
+    <!-- AMBIENT GLOW FLUIDO DE FONDO (Reacciona al juego enfocado) -->
+    <div id="ambient-glow" class="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full blur-[140px] pointer-events-none opacity-40 transition-all duration-1000 bg-indigo-600/30 z-0"></div>
+    <div id="ambient-glow-2" class="absolute top-1/2 -right-40 w-[500px] h-[500px] rounded-full blur-[160px] pointer-events-none opacity-30 transition-all duration-1000 bg-pink-600/20 z-0"></div>
+
+    <!-- SIDEBAR SIMULADO -->
+    <aside id="app-sidebar" class="w-64 border-r border-white/[0.08] flex flex-col justify-between p-4 z-20 backdrop-blur-2xl transition-all duration-500 bg-[var(--bg-surface)]">
+      
+      <!-- Secciones Superiores -->
+      <div class="space-y-6">
+        <!-- Logo y Perfil Rápido -->
+        <div class="flex items-center justify-between px-2 pt-1">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-pink-500 flex items-center justify-center font-black text-xs text-white shadow-md">N</div>
+            <span class="font-bold tracking-tight text-sm">Nexus Library</span>
+          </div>
+          <span class="text-[10px] font-mono text-neutral-400 bg-white/5 px-2 py-0.5 rounded border border-white/5">12 Juegos</span>
+        </div>
+
+        <!-- Navegación Principal -->
+        <div class="space-y-1">
+          <button class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold bg-white/[0.08] text-white border border-white/10 shadow-sm transition group">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-indigo-400 group-hover:scale-110 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+              Biblioteca General
+            </span>
+            <span class="text-[10px] text-neutral-400 bg-black/30 px-1.5 py-0.5 rounded">12</span>
+          </button>
+          <button class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-neutral-400 hover:text-white hover:bg-white/[0.04] transition group">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-amber-400 group-hover:scale-110 transition" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+              Favoritos
+            </span>
+            <span class="text-[10px] text-neutral-500">5</span>
+          </button>
+        </div>
+
+        <!-- Plataformas / Consolas con distintivos retro/modernos -->
+        <div class="space-y-1.5">
+          <div class="px-2 flex items-center justify-between text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">
+            <span>Sistemas & Consolas</span>
+            <span class="text-[10px] text-neutral-400">4</span>
+          </div>
+          
+          <button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-300 hover:bg-white/[0.04] hover:text-white transition group">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400/50"></span>
+              <span>PC / Steam</span>
+            </div>
+            <span class="text-[10px] text-neutral-500 font-mono">4</span>
+          </button>
+
+          <button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-300 hover:bg-white/[0.04] hover:text-white transition group">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-rose-500 shadow-sm shadow-rose-500/50"></span>
+              <span>Nintendo Switch</span>
+            </div>
+            <span class="text-[10px] text-neutral-500 font-mono">3</span>
+          </button>
+
+          <button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-300 hover:bg-white/[0.04] hover:text-white transition group">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-blue-500 shadow-sm shadow-blue-500/50"></span>
+              <span>PlayStation 5</span>
+            </div>
+            <span class="text-[10px] text-neutral-500 font-mono">3</span>
+          </button>
+
+          <button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-300 hover:bg-white/[0.04] hover:text-white transition group">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-purple-500 shadow-sm shadow-purple-500/50"></span>
+              <span>Retro (PS1 / SNES)</span>
+            </div>
+            <span class="text-[10px] text-neutral-500 font-mono">2</span>
+          </button>
+        </div>
+
+        <!-- Sesión Activa / Widget Gaming -->
+        <div class="p-3 rounded-2xl bg-gradient-to-br from-indigo-950/50 to-neutral-900/60 border border-indigo-500/25 relative overflow-hidden group">
+          <div class="absolute -right-6 -bottom-6 w-20 h-20 bg-indigo-500/20 rounded-full blur-xl group-hover:scale-150 transition-all duration-700"></div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="flex items-center gap-1.5 text-[10px] font-bold text-emerald-400 uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              En Ejecución
+            </span>
+            <span class="text-[10px] font-mono text-neutral-400">01:42:18</span>
+          </div>
+          <div class="text-xs font-bold text-white truncate">Elden Ring</div>
+          <div class="text-[10px] text-neutral-400">Steam • PC</div>
+          <div class="mt-2.5 flex items-center justify-between pt-2 border-t border-white/10">
+            <span class="text-[10px] text-neutral-300">GPU: 62°C</span>
+            <button class="px-2 py-0.5 bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 border border-rose-500/30 rounded text-[10px] font-medium transition">Cerrar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer del Sidebar con música ambiental y ajustes -->
+      <div class="pt-4 border-t border-white/[0.08] space-y-3">
+        <!-- Visualizador de Música Ambiental Estilo PS5/Deck -->
+        <div class="flex items-center justify-between px-2">
+          <div class="flex items-center gap-2">
+            <div class="flex items-end gap-0.5 h-3.5">
+              <span class="w-0.5 bg-indigo-400 rounded-full animate-wave-bar" style="animation-delay: 0.1s; height: 40%;"></span>
+              <span class="w-0.5 bg-indigo-400 rounded-full animate-wave-bar" style="animation-delay: 0.4s; height: 90%;"></span>
+              <span class="w-0.5 bg-indigo-400 rounded-full animate-wave-bar" style="animation-delay: 0.2s; height: 60%;"></span>
+              <span class="w-0.5 bg-indigo-400 rounded-full animate-wave-bar" style="animation-delay: 0.6s; height: 100%;"></span>
+            </div>
+            <span class="text-[11px] font-medium text-neutral-300 truncate max-w-[120px]">PS5 Ambient OST</span>
+          </div>
+          <button class="text-neutral-400 hover:text-white p-1 rounded-lg hover:bg-white/5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-3-9l3-3 3 3" />
+            </svg>
+          </button>
+        </div>
+
+        <button class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-neutral-400 hover:text-white hover:bg-white/[0.05] transition">
+          <svg class="w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Ajustes del Launcher
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA CENTRAL DE CONTENIDO -->
+    <main class="flex-1 flex flex-col overflow-hidden relative z-10">
+      
+      <!-- NAVBAR DE LA BIBLIOTECA -->
+      <nav class="h-16 px-8 border-b border-white/[0.08] backdrop-blur-xl flex items-center justify-between gap-4 bg-[var(--bg-surface)] transition-colors duration-500">
+        <!-- Buscador Luminoso -->
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" placeholder="Buscar por título, desarrollador, consola..." class="w-full bg-white/[0.05] hover:bg-white/[0.08] focus:bg-white/[0.1] border border-white/10 focus:border-indigo-500 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-neutral-400 transition outline-none shadow-inner" />
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-neutral-500 font-mono bg-white/5 px-1.5 py-0.5 rounded border border-white/10">⌘K</span>
+        </div>
+
+        <!-- Filtros y Opciones Rápidas -->
+        <div class="flex items-center gap-3">
+          <!-- Filtro de Estado -->
+          <div class="flex items-center gap-2 bg-white/[0.05] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-neutral-300">
+            <span class="text-neutral-400">Estado:</span>
+            <select class="bg-transparent border-none text-white focus:outline-none cursor-pointer text-xs">
+              <option class="bg-[#12121a]">Todos los estados</option>
+              <option class="bg-[#12121a]">🎮 Jugando actualmente</option>
+              <option class="bg-[#12121a]">🏆 Completados</option>
+              <option class="bg-[#12121a]">⭐ Masterizados 100%</option>
+            </select>
+          </div>
+
+          <!-- Ordenación -->
+          <div class="flex items-center gap-2 bg-white/[0.05] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-neutral-300">
+            <span class="text-neutral-400">Ordenar:</span>
+            <select class="bg-transparent border-none text-white focus:outline-none cursor-pointer text-xs">
+              <option class="bg-[#12121a]">Recientes primero</option>
+              <option class="bg-[#12121a]">Mayor horas jugadas</option>
+              <option class="bg-[#12121a]">Calificación (Score)</option>
+              <option class="bg-[#12121a]">Alfabético (A-Z)</option>
+            </select>
+          </div>
+
+          <!-- Botón Añadir Juego con Shimmer -->
+          <button class="relative group overflow-hidden px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-lg shadow-indigo-600/30 transition active:scale-95">
+            <div class="absolute inset-0 w-1/2 h-full bg-white/20 skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-in-out pointer-events-none"></div>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+              </svg>
+              Añadir Juego
+            </span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- VISTA 1: GRID DE CARÁTULAS CON ANIMACIONES PREMIUM (VISTA POR DEFECTO) -->
+      <section id="view-grid" class="flex-1 overflow-y-auto p-8 perspective-container">
+        
+        <!-- Cabecera de Categoría con estadísticas fluidas -->
+        <div class="flex items-end justify-between mb-8 pb-4 border-b border-white/[0.06]">
+          <div>
+            <div class="flex items-center gap-2.5 mb-1.5">
+              <h1 class="text-2xl font-black tracking-tight text-white flex items-center gap-3">
+                Colección Principal
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Destacados</span>
+              </h1>
+            </div>
+            <p class="text-xs text-neutral-400">Pasa el cursor sobre cada juego para experimentar la física de inclinación 3D, el brillo reflectante y el micro-sonido.</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-mono text-neutral-400">
+            <span>TOTAL: <strong class="text-white font-bold">12</strong></span>
+            <span>JUGADOS: <strong class="text-emerald-400 font-bold">8</strong></span>
+            <span>TIEMPO: <strong class="text-indigo-400 font-bold">342h</strong></span>
+          </div>
+        </div>
+
+        <!-- REJILLA DE JUEGOS: TARJETAS CON FÍSICA Y SPECULAR SHEEN -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+
+          <!-- JUEGO 1: ELDEN RING -->
+          <div class="game-card group relative rounded-[var(--card-radius)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-active)] transition-all duration-300 preserve-3d cursor-pointer overflow-hidden shadow-[var(--card-shadow)] hover:shadow-2xl hover:-translate-y-2"
+               onmouseenter="playUiSound('hover'); setAmbientColor('#eab308')"
+               onclick="openDetailHero('elden')">
+            <div class="card-glare"></div>
+            <!-- Carátula con Badge de Consola -->
+            <div class="relative aspect-[3/4] overflow-hidden bg-neutral-900 rounded-t-[calc(var(--card-radius)-1px)]">
+              <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80" alt="Elden Ring" class="w-full h-full object-cover group-hover:scale-105 group-hover:rotate-1 transition-transform duration-500 ease-out" />
+              <!-- Gradiente de sombra inferior -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+              
+              <!-- Badge Plataforma -->
+              <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide uppercase bg-black/60 backdrop-blur-md border border-cyan-500/40 text-cyan-300 shadow">
+                PC Steam
+              </div>
+
+              <!-- Badge Tier S -->
+              <div class="absolute top-2.5 right-2.5 w-6 h-6 rounded-md font-black text-xs flex items-center justify-center bg-gradient-to-br from-amber-400 to-rose-500 text-black shadow-lg shadow-amber-500/30">
+                S
+              </div>
+
+              <!-- Botón flotante Play rápido con Shimmer -->
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-sm">
+                <button class="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center shadow-xl shadow-white/30 transform scale-75 group-hover:scale-100 transition duration-300 hover:bg-neutral-100 active:scale-95" onclick="event.stopPropagation(); playUiSound('launch')">
+                  <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Estado de Progreso en la base de la carátula -->
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px]">
+                <span class="flex items-center gap-1 font-semibold text-emerald-400 bg-emerald-950/70 backdrop-blur-md px-2 py-0.5 rounded border border-emerald-500/30">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Jugando
+                </span>
+                <span class="font-mono text-neutral-300 bg-black/60 backdrop-blur-md px-1.5 py-0.5 rounded">124h</span>
+              </div>
+            </div>
+
+            <!-- Metadatos de la tarjeta -->
+            <div class="p-3.5 space-y-1.5">
+              <h3 class="font-bold text-sm text-white truncate group-hover:text-indigo-300 transition">Elden Ring</h3>
+              <div class="flex items-center justify-between text-[11px] text-neutral-400">
+                <span>FromSoftware</span>
+                <span class="flex items-center gap-1 text-amber-400 font-bold">★ 4.9</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- JUEGO 2: ZELDA TEARS OF THE KINGDOM -->
+          <div class="game-card group relative rounded-[var(--card-radius)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-active)] transition-all duration-300 preserve-3d cursor-pointer overflow-hidden shadow-[var(--card-shadow)] hover:shadow-2xl hover:-translate-y-2 holo-foil"
+               onmouseenter="playUiSound('hover'); setAmbientColor('#10b981')"
+               onclick="openDetailHero('zelda')">
+            <div class="card-glare"></div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-neutral-900 rounded-t-[calc(var(--card-radius)-1px)]">
+              <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=80" alt="Zelda TotK" class="w-full h-full object-cover group-hover:scale-105 group-hover:rotate-1 transition-transform duration-500 ease-out" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+              
+              <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide uppercase bg-black/60 backdrop-blur-md border border-rose-500/40 text-rose-300 shadow">
+                Switch
+              </div>
+              <div class="absolute top-2.5 right-2.5 w-6 h-6 rounded-md font-black text-xs flex items-center justify-center bg-gradient-to-br from-amber-400 to-rose-500 text-black shadow-lg shadow-amber-500/30">
+                S
+              </div>
+
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-sm">
+                <button class="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center shadow-xl shadow-white/30 transform scale-75 group-hover:scale-100 transition duration-300 hover:bg-neutral-100 active:scale-95" onclick="event.stopPropagation(); playUiSound('launch')">
+                  <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px]">
+                <span class="flex items-center gap-1 font-semibold text-amber-400 bg-amber-950/70 backdrop-blur-md px-2 py-0.5 rounded border border-amber-500/30">
+                  ★ Masterizado
+                </span>
+                <span class="font-mono text-neutral-300 bg-black/60 backdrop-blur-md px-1.5 py-0.5 rounded">185h</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 space-y-1.5">
+              <h3 class="font-bold text-sm text-white truncate group-hover:text-indigo-300 transition">Zelda: Tears of the Kingdom</h3>
+              <div class="flex items-center justify-between text-[11px] text-neutral-400">
+                <span>Nintendo</span>
+                <span class="flex items-center gap-1 text-amber-400 font-bold">★ 5.0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- JUEGO 3: CYBERPUNK 2077 -->
+          <div class="game-card group relative rounded-[var(--card-radius)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-active)] transition-all duration-300 preserve-3d cursor-pointer overflow-hidden shadow-[var(--card-shadow)] hover:shadow-2xl hover:-translate-y-2"
+               onmouseenter="playUiSound('hover'); setAmbientColor('#ec4899')"
+               onclick="openDetailHero('cyberpunk')">
+            <div class="card-glare"></div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-neutral-900 rounded-t-[calc(var(--card-radius)-1px)]">
+              <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=80" alt="Cyberpunk" class="w-full h-full object-cover group-hover:scale-105 group-hover:rotate-1 transition-transform duration-500 ease-out" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+              
+              <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide uppercase bg-black/60 backdrop-blur-md border border-cyan-500/40 text-cyan-300 shadow">
+                PC
+              </div>
+              <div class="absolute top-2.5 right-2.5 w-6 h-6 rounded-md font-black text-xs flex items-center justify-center bg-gradient-to-br from-amber-400 to-amber-600 text-black shadow-lg">
+                A
+              </div>
+
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-sm">
+                <button class="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center shadow-xl shadow-white/30 transform scale-75 group-hover:scale-100 transition duration-300 hover:bg-neutral-100 active:scale-95" onclick="event.stopPropagation(); playUiSound('launch')">
+                  <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px]">
+                <span class="flex items-center gap-1 font-semibold text-indigo-400 bg-indigo-950/70 backdrop-blur-md px-2 py-0.5 rounded border border-indigo-500/30">
+                  ✓ Completado
+                </span>
+                <span class="font-mono text-neutral-300 bg-black/60 backdrop-blur-md px-1.5 py-0.5 rounded">92h</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 space-y-1.5">
+              <h3 class="font-bold text-sm text-white truncate group-hover:text-indigo-300 transition">Cyberpunk 2077</h3>
+              <div class="flex items-center justify-between text-[11px] text-neutral-400">
+                <span>CD Projekt Red</span>
+                <span class="flex items-center gap-1 text-amber-400 font-bold">★ 4.8</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- JUEGO 4: FINAL FANTASY VII REBIRTH -->
+          <div class="game-card group relative rounded-[var(--card-radius)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-active)] transition-all duration-300 preserve-3d cursor-pointer overflow-hidden shadow-[var(--card-shadow)] hover:shadow-2xl hover:-translate-y-2 holo-foil"
+               onmouseenter="playUiSound('hover'); setAmbientColor('#3b82f6')"
+               onclick="openDetailHero('ff7')">
+            <div class="card-glare"></div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-neutral-900 rounded-t-[calc(var(--card-radius)-1px)]">
+              <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=700&q=80" alt="FF7 Rebirth" class="w-full h-full object-cover group-hover:scale-105 group-hover:rotate-1 transition-transform duration-500 ease-out" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+              
+              <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide uppercase bg-black/60 backdrop-blur-md border border-blue-500/40 text-blue-300 shadow">
+                PS5
+              </div>
+              <div class="absolute top-2.5 right-2.5 w-6 h-6 rounded-md font-black text-xs flex items-center justify-center bg-gradient-to-br from-amber-400 to-rose-500 text-black shadow-lg">
+                S
+              </div>
+
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-sm">
+                <button class="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center shadow-xl shadow-white/30 transform scale-75 group-hover:scale-100 transition duration-300 hover:bg-neutral-100 active:scale-95" onclick="event.stopPropagation(); playUiSound('launch')">
+                  <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px]">
+                <span class="flex items-center gap-1 font-semibold text-emerald-400 bg-emerald-950/70 backdrop-blur-md px-2 py-0.5 rounded border border-emerald-500/30">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Jugando
+                </span>
+                <span class="font-mono text-neutral-300 bg-black/60 backdrop-blur-md px-1.5 py-0.5 rounded">68h</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 space-y-1.5">
+              <h3 class="font-bold text-sm text-white truncate group-hover:text-indigo-300 transition">Final Fantasy VII Rebirth</h3>
+              <div class="flex items-center justify-between text-[11px] text-neutral-400">
+                <span>Square Enix</span>
+                <span class="flex items-center gap-1 text-amber-400 font-bold">★ 4.9</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- JUEGO 5: CHRONO TRIGGER (RETRO) -->
+          <div class="game-card group relative rounded-[var(--card-radius)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-active)] transition-all duration-300 preserve-3d cursor-pointer overflow-hidden shadow-[var(--card-shadow)] hover:shadow-2xl hover:-translate-y-2 holo-foil"
+               onmouseenter="playUiSound('hover'); setAmbientColor('#a855f7')"
+               onclick="openDetailHero('chrono')">
+            <div class="card-glare"></div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-neutral-900 rounded-t-[calc(var(--card-radius)-1px)]">
+              <img src="https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=700&q=80" alt="Chrono Trigger" class="w-full h-full object-cover group-hover:scale-105 group-hover:rotate-1 transition-transform duration-500 ease-out" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+              
+              <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide uppercase bg-black/60 backdrop-blur-md border border-purple-500/40 text-purple-300 shadow">
+                SNES
+              </div>
+              <div class="absolute top-2.5 right-2.5 w-6 h-6 rounded-md font-black text-xs flex items-center justify-center bg-gradient-to-br from-amber-400 to-rose-500 text-black shadow-lg">
+                S
+              </div>
+
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-sm">
+                <button class="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center shadow-xl shadow-white/30 transform scale-75 group-hover:scale-100 transition duration-300 hover:bg-neutral-100 active:scale-95" onclick="event.stopPropagation(); playUiSound('launch')">
+                  <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px]">
+                <span class="flex items-center gap-1 font-semibold text-amber-400 bg-amber-950/70 backdrop-blur-md px-2 py-0.5 rounded border border-amber-500/30">
+                  ★ Masterizado
+                </span>
+                <span class="font-mono text-neutral-300 bg-black/60 backdrop-blur-md px-1.5 py-0.5 rounded">42h</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 space-y-1.5">
+              <h3 class="font-bold text-sm text-white truncate group-hover:text-indigo-300 transition">Chrono Trigger</h3>
+              <div class="flex items-center justify-between text-[11px] text-neutral-400">
+                <span>Square</span>
+                <span class="flex items-center gap-1 text-amber-400 font-bold">★ 5.0</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VISTA 2: 3D BOXART CON ROTACIÓN Y LOMO DE CAJA REALISTA (OCULTA POR DEFECTO) -->
+      <section id="view-boxart" class="hidden flex-1 overflow-y-auto p-8 perspective-container">
+        <div class="mb-8 pb-4 border-b border-white/[0.06] flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-black text-white">Estantería 3D Boxart Realista</h1>
+            <p class="text-xs text-neutral-400">Simulación táctil con lomo físico, bisel de plástico y reflejos reflectantes en tiempo real.</p>
+          </div>
+          <span class="text-xs font-mono px-3 py-1 bg-white/5 rounded-lg border border-white/10 text-neutral-300">Modo Vitrina Coleccionista</span>
+        </div>
+
+        <div class="flex flex-wrap gap-12 justify-center items-center py-10">
+          
+          <!-- CAJA 1: PS5 CASE -->
+          <div class="boxart-item group relative cursor-pointer" style="width: 200px; height: 260px;" onmouseenter="playUiSound('hover')">
+            <!-- Sombra de estantería -->
+            <div class="absolute -bottom-6 left-2 right-2 h-6 bg-black/80 blur-xl rounded-full group-hover:scale-110 group-hover:opacity-100 transition-all duration-300"></div>
+            <!-- Contenedor 3D de la caja -->
+            <div class="relative w-full h-full transition-transform duration-500 ease-out group-hover:[transform:rotateY(-25deg)_rotateX(6deg)_scale(1.08)] preserve-3d shadow-2xl rounded-r-lg overflow-hidden border-t border-r border-b border-white/20 bg-neutral-900">
+              <!-- Franja azul PS5 -->
+              <div class="h-6 bg-blue-600 flex items-center justify-between px-3 text-[10px] font-black tracking-widest text-white shadow-inner">
+                <span>PlayStation 5</span>
+                <span class="text-[8px] opacity-75">ULTRA HD</span>
+              </div>
+              <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80" alt="Cover" class="w-full h-[calc(100%-24px)] object-cover" />
+              <!-- Plástico protector brillante -->
+              <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/15 to-transparent pointer-events-none group-hover:translate-x-full transition-transform duration-700"></div>
+            </div>
+            <div class="text-center mt-4">
+              <div class="text-xs font-bold text-white">Elden Ring</div>
+              <div class="text-[10px] text-neutral-400">FromSoftware</div>
+            </div>
+          </div>
+
+          <!-- CAJA 2: NINTENDO SWITCH CASE -->
+          <div class="boxart-item group relative cursor-pointer" style="width: 170px; height: 270px;" onmouseenter="playUiSound('hover')">
+            <div class="absolute -bottom-6 left-2 right-2 h-6 bg-black/80 blur-xl rounded-full group-hover:scale-110 group-hover:opacity-100 transition-all duration-300"></div>
+            <div class="relative w-full h-full transition-transform duration-500 ease-out group-hover:[transform:rotateY(-25deg)_rotateX(6deg)_scale(1.08)] preserve-3d shadow-2xl rounded-r-lg overflow-hidden border-t border-r border-b border-white/20 bg-neutral-900">
+              <div class="h-7 bg-red-600 flex items-center justify-between px-3 text-[10px] font-black tracking-wider text-white shadow-inner">
+                <span>NINTENDO SWITCH</span>
+              </div>
+              <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=80" alt="Cover" class="w-full h-[calc(100%-28px)] object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent pointer-events-none group-hover:translate-x-full transition-transform duration-700"></div>
+            </div>
+            <div class="text-center mt-4">
+              <div class="text-xs font-bold text-white">Zelda: TotK</div>
+              <div class="text-[10px] text-neutral-400">Nintendo EPD</div>
+            </div>
+          </div>
+
+          <!-- CAJA 3: RETRO PS1 JEWEL CASE -->
+          <div class="boxart-item group relative cursor-pointer" style="width: 210px; height: 210px;" onmouseenter="playUiSound('hover')">
+            <div class="absolute -bottom-6 left-2 right-2 h-6 bg-black/80 blur-xl rounded-full group-hover:scale-110 group-hover:opacity-100 transition-all duration-300"></div>
+            <div class="relative w-full h-full transition-transform duration-500 ease-out group-hover:[transform:rotateY(-25deg)_rotateX(6deg)_scale(1.08)] preserve-3d shadow-2xl rounded-sm overflow-hidden border border-white/30 bg-neutral-950 flex">
+              <!-- Lomo negro Jewel Case -->
+              <div class="w-5 bg-neutral-900 border-r border-neutral-700 flex flex-col justify-between items-center py-2 text-[8px] font-mono text-neutral-400">
+                <span class="rotate-90">PS1</span>
+                <span class="rotate-90">PAL</span>
+              </div>
+              <div class="flex-1 relative">
+                <img src="https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=700&q=80" alt="Cover" class="w-full h-full object-cover" />
+                <div class="absolute top-1 left-1 px-1.5 py-0.5 bg-black/80 text-[8px] font-bold text-white">PlayStation</div>
+                <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/25 to-transparent pointer-events-none group-hover:translate-x-full transition-transform duration-700"></div>
+              </div>
+            </div>
+            <div class="text-center mt-4">
+              <div class="text-xs font-bold text-white">Chrono Trigger</div>
+              <div class="text-[10px] text-neutral-400">Square Enix</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VISTA 3: FICHA DE DETALLES HERO CINEMÁTICA CON MÚSICA Y ESTADÍSTICAS (OCULTA POR DEFECTO) -->
+      <section id="view-hero" class="hidden flex-1 overflow-y-auto relative">
+        <!-- Banner Hero con Backdrop Blur Inmersivo -->
+        <div class="relative h-[420px] w-full overflow-hidden">
+          <img id="hero-banner-img" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=80" alt="Hero Banner" class="w-full h-full object-cover object-center filter brightness-60 scale-105 transform hover:scale-110 transition-transform duration-1000 ease-out" />
+          
+          <!-- Gradientes multicapa para fusión perfecta -->
+          <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-base)] via-[var(--bg-base)]/60 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[var(--bg-base)] via-transparent to-transparent"></div>
+
+          <!-- Botón Volver -->
+          <button onclick="switchView('grid'); playUiSound('click')" class="absolute top-6 left-8 flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/60 backdrop-blur-xl border border-white/10 text-neutral-200 hover:text-white hover:bg-black/80 transition shadow-lg">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Volver a la Biblioteca
+          </button>
+
+          <!-- Reproductor de Tema Musical Flotante en la Esquina -->
+          <div class="absolute top-6 right-8 flex items-center gap-3 bg-black/60 backdrop-blur-xl border border-indigo-500/30 px-3.5 py-1.5 rounded-2xl shadow-xl">
+            <div class="flex items-end gap-0.5 h-3">
+              <span class="w-0.5 bg-indigo-400 rounded-full animate-wave-bar" style="animation-delay: 0.1s; height: 50%;"></span>
+              <span class="w-0.5 bg-indigo-400 rounded-full animate-wave-bar" style="animation-delay: 0.3s; height: 100%;"></span>
+              <span class="w-0.5 bg-indigo-400 rounded-full animate-wave-bar" style="animation-delay: 0.2s; height: 75%;"></span>
+            </div>
+            <div class="text-[11px]">
+              <span class="text-neutral-400">Sonando:</span>
+              <span class="font-bold text-white ml-1">Elden Ring Main Theme (OST)</span>
+            </div>
+            <button onclick="playUiSound('click')" class="text-neutral-400 hover:text-white p-1">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Contenido en la base del Hero -->
+          <div class="absolute bottom-8 left-8 right-8 flex flex-wrap items-end justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 backdrop-blur-md">PC Steam</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40 backdrop-blur-md">Tier S - Masterpiece</span>
+                <span class="text-xs font-semibold text-neutral-400">Lanzamiento: 2022</span>
+              </div>
+              <h1 id="hero-title" class="text-5xl font-black tracking-tight text-white drop-shadow-lg">Elden Ring</h1>
+              <p id="hero-desc" class="text-xs text-neutral-300 leading-relaxed line-clamp-2 drop-shadow">
+                Álzate, Sinluz, y que la gracia te guíe para abrazar el poder del Círculo de Elden y encumbrarte como el señor del Círculo en las Tierras Intermedias.
+              </p>
+            </div>
+
+            <!-- Botones de Acción Heroica con Micro-Animaciones -->
+            <div class="flex items-center gap-3">
+              <button onclick="playUiSound('launch')" class="relative group overflow-hidden px-8 py-3.5 rounded-2xl font-black text-sm bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-400 hover:to-teal-400 text-neutral-950 shadow-2xl shadow-emerald-500/40 transform hover:-translate-y-1 active:translate-y-0 transition duration-300 flex items-center gap-3">
+                <div class="absolute inset-0 w-1/2 h-full bg-white/30 skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-in-out pointer-events-none"></div>
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                JUGAR AHORA
+              </button>
+
+              <button onclick="playUiSound('click')" class="p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white backdrop-blur-xl transition hover:scale-105 active:scale-95" title="Favorito">
+                <svg class="w-5 h-5 text-amber-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </button>
+
+              <button onclick="playUiSound('click')" class="p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white backdrop-blur-xl transition hover:scale-105 active:scale-95" title="Ajustes de Ejecución">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANELES DE ESTADÍSTICAS, HLTB Y LOGROS -->
+        <div class="p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- HowLongToBeat Barra Visual -->
+          <div class="p-5 rounded-2xl bg-[var(--bg-surface)] border border-white/10 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-neutral-300 flex items-center gap-2">
+                <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                HowLongToBeat (Tiempos de Duración)
+              </span>
+              <span class="text-[10px] font-mono text-neutral-400">Comunidad</span>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-neutral-400">Historia Principal:</span>
+                  <span class="font-bold text-white">58 Horas</span>
+                </div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full" style="width: 45%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-neutral-400">Principal + Extras:</span>
+                  <span class="font-bold text-white">102 Horas</span>
+                </div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style="width: 75%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-neutral-400">Completista 100%:</span>
+                  <span class="font-bold text-amber-400">133 Horas</span>
+                </div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-purple-500 to-amber-500 rounded-full" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estadísticas Personales -->
+          <div class="p-5 rounded-2xl bg-[var(--bg-surface)] border border-white/10 flex flex-col justify-between">
+            <span class="text-xs font-bold text-neutral-300 flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              Tu Registro de Juego
+            </span>
+
+            <div class="grid grid-cols-2 gap-3 my-3">
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div class="text-[10px] text-neutral-400">Tiempo Jugado</div>
+                <div class="text-lg font-black text-white mt-1">124h 32m</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div class="text-[10px] text-neutral-400">Última Partida</div>
+                <div class="text-xs font-bold text-emerald-400 mt-2">Hace 2 horas</div>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-neutral-400 flex items-center justify-between">
+              <span>Estado: <strong class="text-emerald-400">En Progreso (82%)</strong></span>
+              <span>Sesiones: <strong class="text-white">48</strong></span>
+            </div>
+          </div>
+
+          <!-- Metadatos de Scraper y Archivos -->
+          <div class="p-5 rounded-2xl bg-[var(--bg-surface)] border border-white/10 space-y-3">
+            <span class="text-xs font-bold text-neutral-300 flex items-center gap-2">
+              <svg class="w-4 h-4 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              Información de Sistema
+            </span>
+
+            <div class="space-y-2 text-[11px]">
+              <div class="flex justify-between py-1 border-b border-white/5">
+                <span class="text-neutral-400">Desarrollador:</span>
+                <span class="text-white font-medium">FromSoftware Inc.</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-white/5">
+                <span class="text-neutral-400">Editor:</span>
+                <span class="text-white font-medium">Bandai Namco Ent.</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-white/5">
+                <span class="text-neutral-400">Ejecutable:</span>
+                <span class="text-indigo-300 font-mono text-[10px]">steam://run/1245620</span>
+              </div>
+              <div class="flex justify-between py-1">
+                <span class="text-neutral-400">Música de fondo:</span>
+                <span class="text-emerald-400 flex items-center gap-1 font-mono text-[10px]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Vinculada (MP3)
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: INSPECCIONAR TOKENS & CÓDIGO CSS (ABIERTO AL HACER CLIC) -->
+  <div id="modal-tokens" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-6">
+    <div class="bg-[#10131e] border border-white/15 rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-mono font-bold text-sm">{}</div>
+          <div>
+            <h3 class="font-bold text-sm text-white">Especificaciones de Diseño & Tokens Tailwind</h3>
+            <p class="text-xs text-neutral-400">Listos para integrar en tu archivo tailwind.config.js e index.css</p>
+          </div>
+        </div>
+        <button onclick="closeTokenModal()" class="text-neutral-400 hover:text-white p-2 rounded-xl hover:bg-white/5 text-lg leading-none">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6 text-xs font-mono">
+        <!-- Tokens del tema activo -->
+        <div class="space-y-2">
+          <div class="text-neutral-400 uppercase text-[10px] tracking-wider font-bold">1. Paleta de Colores & Variables CSS (Tema Actual)</div>
+          <pre id="token-code" class="p-4 rounded-xl bg-black/60 border border-white/10 text-emerald-400 overflow-x-auto text-[11px] leading-relaxed"></pre>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-neutral-400 uppercase text-[10px] tracking-wider font-bold">2. Animación de Specular Glare & 3D Tilt (Física Reactiva)</div>
+          <pre class="p-4 rounded-xl bg-black/60 border border-white/10 text-indigo-300 overflow-x-auto text-[11px] leading-relaxed">
+/* Micro-interacción: Reflejo especular que sigue al ratón */
+.card-glare {
+  background: radial-gradient(
+    circle 140px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.18),
+    transparent 80%
+  );
+  pointer-events: none;
+}
+/* Inclinación 3D en hover */
+transform: perspective(1000px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y)) scale(1.04);
+transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);</pre>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-white/10 flex justify-end gap-3 bg-white/[0.02]">
+        <button onclick="closeTokenModal()" class="px-5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT INTERACTIVO: CAMBIO DE TEMAS, SONIDO PROCEDURAL WEB AUDIO Y 3D TILT -->
+  <script>
+    let currentTheme = 'cyber';
+    let isTiltEnabled = true;
+    let isAudioEnabled = true;
+
+    // AUDIO PROCEDURAL CON WEB AUDIO API (Sin archivos externos)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playUiSound(type) {
+      if (!isAudioEnabled) return;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const now = audioCtx.currentTime;
+      if (type === 'hover') {
+        // Sonido suave y premium de tick de consola
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.04);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        osc.start(now);
+        osc.stop(now + 0.04);
+      } else if (type === 'click') {
+        // Sonido táctil de botón
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(300, now + 0.07);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      } else if (type === 'launch') {
+        // Acorde triunfal estilo inicio de consola
+        const freqs = [523.25, 659.25, 783.99, 1046.50]; // C E G C
+        freqs.forEach((f, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, now + i * 0.05);
+          g.gain.setValueAtTime(0.07, now + i * 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.4);
+          o.start(now + i * 0.05);
+          o.stop(now + i * 0.05 + 0.4);
+        });
+      }
+    }
+
+    // CAMBIO DE PROTOTIPO VISUAL
+    function switchTheme(theme) {
+      playUiSound('click');
+      currentTheme = theme;
+      const body = document.body;
+      const btnCyber = document.getElementById('btn-theme-cyber');
+      const btnTitanium = document.getElementById('btn-theme-titanium');
+      const btnSynth = document.getElementById('btn-theme-synth');
+      
+      const badgeTitle = document.getElementById('badge-theme-title');
+      const badgeDesc = document.getElementById('badge-theme-desc');
+      const badgeVibe = document.getElementById('badge-theme-vibe');
+
+      body.classList.remove('theme-cyber', 'theme-titanium', 'theme-synth', 'crt-overlay');
+
+      // Resetear clases de botones
+      [btnCyber, btnTitanium, btnSynth].forEach(btn => {
+        btn.className = "flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-300 text-neutral-400 hover:text-white";
+      });
+
+      if (theme === 'cyber') {
+        body.classList.add('theme-cyber');
+        btnCyber.className = "flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-300 bg-indigo-600 text-white shadow-md shadow-indigo-600/30";
+        badgeTitle.innerText = "1. OLED Cyber-Luxe";
+        badgeDesc.innerText = "Negro absoluto #06070d, aura reactiva ambiental que se expande del arte, micro-glare especular en carátulas y reflejos prismáticos.";
+        badgeVibe.innerText = "Estilo: Steam Deck OLED + Rog Ally + Cyberpunk UI";
+        setAmbientColor('#6366f1');
+      } else if (theme === 'titanium') {
+        body.classList.add('theme-titanium');
+        btnTitanium.className = "flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-300 bg-sky-600 text-white shadow-md shadow-sky-600/30";
+        badgeTitle.innerText = "2. PS5 Titanium Minimalist";
+        badgeDesc.innerText = "Gris grafito y titanio pulido (#0c0f17), tipografía cuidada, tarjetas esculpidas con elevación natural y estética de consola de salón de alta gama.";
+        badgeVibe.innerText = "Estilo: PlayStation 5 + Apple TV Gaming + Bang & Olufsen";
+        setAmbientColor('#38bdf8');
+      } else if (theme === 'synth') {
+        body.classList.add('theme-synth', 'crt-overlay');
+        btnSynth.className = "flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-300 bg-rose-600 text-white shadow-md shadow-rose-600/30";
+        badgeTitle.innerText = "3. Retro Synth-Luxe";
+        badgeDesc.innerText = "Nostalgia retro-futurista de lujo: carátulas holográficas (foil), filtro CRT sutil con líneas de escaneo, acentos neón magenta/cian y estética arcade.";
+        badgeVibe.innerText = "Estilo: Neo-Retro + Holographic Foil + Arcade CRT";
+        setAmbientColor('#f43f5e');
+      }
+    }
+
+    // CONTROL DEL AMBIENT GLOW
+    function setAmbientColor(hex) {
+      const glow1 = document.getElementById('ambient-glow');
+      glow1.style.backgroundColor = hex;
+    }
+
+    // CAMBIO DE VISTA (GRID, BOXART, HERO)
+    function switchView(view) {
+      playUiSound('click');
+      const viewGrid = document.getElementById('view-grid');
+      const viewBoxart = document.getElementById('view-boxart');
+      const viewHero = document.getElementById('view-hero');
+
+      const btnGrid = document.getElementById('btn-view-grid');
+      const btnBoxart = document.getElementById('btn-view-boxart');
+      const btnHero = document.getElementById('btn-view-hero');
+
+      [viewGrid, viewBoxart, viewHero].forEach(v => v.classList.add('hidden'));
+      [btnGrid, btnBoxart, btnHero].forEach(b => {
+        b.className = "px-2.5 py-1 rounded-lg font-medium transition text-neutral-400 hover:text-white";
+      });
+
+      if (view === 'grid') {
+        viewGrid.classList.remove('hidden');
+        btnGrid.className = "px-2.5 py-1 rounded-lg font-medium transition bg-white/10 text-white";
+      } else if (view === 'boxart') {
+        viewBoxart.classList.remove('hidden');
+        btnBoxart.className = "px-2.5 py-1 rounded-lg font-medium transition bg-white/10 text-white";
+      } else if (view === 'hero') {
+        viewHero.classList.remove('hidden');
+        btnHero.className = "px-2.5 py-1 rounded-lg font-medium transition bg-white/10 text-white";
+      }
+    }
+
+    // ABRIR HERO DESDE CUALQUIER JUEGO
+    function openDetailHero(gameId) {
+      playUiSound('launch');
+      switchView('hero');
+      const title = document.getElementById('hero-title');
+      const desc = document.getElementById('hero-desc');
+      const banner = document.getElementById('hero-banner-img');
+
+      if (gameId === 'elden') {
+        title.innerText = "Elden Ring";
+        desc.innerText = "Álzate, Sinluz, y que la gracia te guíe para abrazar el poder del Círculo de Elden y encumbrarte como el señor del Círculo en las Tierras Intermedias.";
+        banner.src = "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=80";
+        setAmbientColor('#eab308');
+      } else if (gameId === 'zelda') {
+        title.innerText = "Zelda: Tears of the Kingdom";
+        desc.innerText = "Una épica aventura por la tierra y los cielos de Hyrule te espera en la secuela de The Legend of Zelda: Breath of the Wild.";
+        banner.src = "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1600&q=80";
+        setAmbientColor('#10b981');
+      } else if (gameId === 'cyberpunk') {
+        title.innerText = "Cyberpunk 2077";
+        desc.innerText = "Un RPG de acción y aventura en mundo abierto ambientado en la megalópolis de Night City, obsesionada con el poder, el glamur y la modificación corporal.";
+        banner.src = "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80";
+        setAmbientColor('#ec4899');
+      } else if (gameId === 'ff7') {
+        title.innerText = "Final Fantasy VII Rebirth";
+        desc.innerText = "El viaje hacia lo desconocido continúa. Tras escapar de la distópica ciudad de Midgar, Cloud y sus amigos emprenden un viaje a través del planeta.";
+        banner.src = "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1600&q=80";
+        setAmbientColor('#3b82f6');
+      } else if (gameId === 'chrono') {
+        title.innerText = "Chrono Trigger";
+        desc.innerText = "La obra maestra de los viajes en el tiempo creada por el 'Dream Team': Hironobu Sakaguchi, Yuji Horii y Akira Toriyama.";
+        banner.src = "https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=1600&q=80";
+        setAmbientColor('#a855f7');
+      }
+    }
+
+    // INTERACTIVO: FÍSICA DE 3D TILT Y SEGUIMIENTO DEL CURSOR (MOUSE MOVE)
+    document.querySelectorAll('.game-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        if (!isTiltEnabled) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        // Coordenadas para el glare radial
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        // Ángulo de inclinación 3D
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -12; // máx 12deg
+        const rotateY = ((x - centerX) / centerX) * 12;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.03)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)';
+      });
+    });
+
+    // TOGGLES
+    function toggleTilt() {
+      isTiltEnabled = !isTiltEnabled;
+      document.getElementById('tilt-status').innerText = isTiltEnabled ? 'ON' : 'OFF';
+      playUiSound('click');
+    }
+
+    function toggleAudio() {
+      isAudioEnabled = !isAudioEnabled;
+      const icon = document.getElementById('icon-sound');
+      if (isAudioEnabled) {
+        icon.classList.remove('text-neutral-500');
+        icon.classList.add('text-emerald-400');
+      } else {
+        icon.classList.remove('text-emerald-400');
+        icon.classList.add('text-neutral-500');
+      }
+    }
+
+    // MODAL DE TOKENS
+    function openTokenModal() {
+      playUiSound('click');
+      const modal = document.getElementById('modal-tokens');
+      const codeBlock = document.getElementById('token-code');
+      
+      let tokens = "";
+      if (currentTheme === 'cyber') {
+        tokens = `// 1. OLED CYBER-LUXE CONFIG
+bg-base: '#06070d'
+surface: 'rgba(14, 16, 28, 0.65)'
+border-subtle: 'rgba(255, 255, 255, 0.08)'
+border-active: 'rgba(99, 102, 241, 0.5)'
+accent: '#6366f1' // Indigo Glow
+accent-secondary: '#ec4899' // Neon Pink
+blur: 'backdrop-blur-2xl'
+box-shadow: '0 10px 30px -10px rgba(0, 0, 0, 0.8)'`;
+      } else if (currentTheme === 'titanium') {
+        tokens = `// 2. PS5 TITANIUM MINIMALIST CONFIG
+bg-base: '#0c0f17'
+surface: 'rgba(20, 26, 38, 0.55)'
+border-subtle: 'rgba(255, 255, 255, 0.05)'
+border-active: 'rgba(56, 189, 248, 0.4)'
+accent: '#38bdf8' // Electric Sky
+accent-secondary: '#f59e0b' // Subtle Gold
+blur: 'backdrop-blur-xl'
+box-shadow: '0 16px 40px -12px rgba(0, 0, 0, 0.9)'`;
+      } else {
+        tokens = `// 3. RETRO SYNTH-LUXE CONFIG
+bg-base: '#0b0714'
+surface: 'rgba(24, 14, 38, 0.6)'
+border-subtle: 'rgba(255, 255, 255, 0.1)'
+border-active: 'rgba(244, 63, 94, 0.6)'
+accent: '#f43f5e' // Retro Rose / Magenta
+accent-secondary: '#06b6d4' // Synth Cyan
+effects: 'holographic-foil + optional-crt-scanlines'`;
+      }
+
+      codeBlock.innerText = tokens;
+      modal.classList.remove('hidden');
+    }
+
+    function closeTokenModal() {
+      playUiSound('click');
+      document.getElementById('modal-tokens').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
