@@ -1,54 +1,70 @@
 # Nexus Games
 
-Biblioteca y lanzador de videojuegos de escritorio con una interfaz centrada en la colección personal.
+Nexus es una biblioteca y lanzador de videojuegos de escritorio. Reúne juegos de PC y colecciones de emulación en una interfaz inspirada en las bibliotecas de consola. La aplicación conserva los datos de la colección en SQLite para poder consultar y gestionar la biblioteca sin conexión.
 
-## Funcionalidades del proyecto
+## Funcionalidades
 
-- Biblioteca local de videojuegos con vistas de cuadrícula y lista.
-- Lanzamiento de juegos de PC y títulos gestionados mediante emuladores.
-- Detección de bibliotecas instaladas de Steam y organización de ROMs.
-- Metadatos y carátulas para las fichas de juego.
-- Seguimiento de sesiones y navegación con mando.
+- Biblioteca con vistas de cuadrícula, carátulas y lista, filtros y favoritos.
+- Detección de juegos instalados de Steam, Epic Games y GOG.
+- Escaneo de carpetas de ROMs y lanzamiento mediante perfiles de emuladores.
+- Fichas de juego con metadatos, carátulas, tráileres y tiempos de juego.
+- Integraciones de metadatos y medios con RAWG, SteamGridDB y HowLongToBeat.
+- Música temática por juego, colecciones y listas de clasificación.
+- Navegación con mando mediante Gamepad API.
+
+Las integraciones en línea requieren conexión y, cuando el proveedor lo solicite, sus credenciales correspondientes. La biblioteca local puede utilizarse sin conexión.
 
 ## Tecnologías
 
-Electron, React, TypeScript, SQLite, Tailwind CSS y Vite.
+Electron, React, TypeScript, Vite, Tailwind CSS, Zustand y SQLite mediante better-sqlite3.
 
-## Arquitectura
+## Requisitos
 
-La aplicación separa el proceso principal de Electron, la capa preload y la interfaz React. SQLite conserva la información local de la biblioteca.
+- Node.js LTS reciente y npm.
+- Para lanzar juegos emulados, los emuladores correspondientes instalados y configurados.
 
 ## Desarrollo local
 
-El proyecto utiliza Node.js y npm. Cuando el código esté disponible, desde la raíz se podrán instalar las dependencias e iniciar el entorno de desarrollo
+Clona el repositorio e instala las dependencias desde su raíz.
 
 ~~~powershell
+git clone https://github.com/JavierGasconDev/NexusGames.git
+cd NexusGames
 npm ci
 npm run dev
 ~~~
 
-Para generar la compilación
+El comando de desarrollo inicia Electron con recarga de la interfaz.
+
+## Compilación y distribución
 
 ~~~powershell
 npm run build
+npm run preview
 ~~~
 
-Para empaquetar la aplicación
+Para generar paquetes de distribución:
 
 ~~~powershell
 npm run package
-~~~
-
-También puedes generar el instalador específico para Windows o solo el directorio desempaquetado (la salida se guarda en `dist/`):
-
-~~~powershell
 npm run package:win
 npm run package:dir
 ~~~
 
-## Estado del repositorio
+Los paquetes se generan en `dist/`. `package:win` genera el instalador de Windows y `package:dir` crea un directorio desempaquetado.
 
-Este repositorio contiene únicamente la documentación inicial. El código fuente todavía no se ha publicado.
+## Estructura
+
+~~~text
+src/
+  main/       Proceso principal, base de datos y servicios de la biblioteca
+  preload/    Puente entre Electron y la interfaz
+  renderer/   Interfaz React, componentes, estado y navegación
+scripts/      Scripts de desarrollo
+icons/        Iconos de la aplicación
+~~~
+
+El proceso principal gestiona la persistencia, la detección de bibliotecas y el lanzamiento de juegos. La interfaz se comunica con él a través del puente preload.
 
 ## Autor
 
